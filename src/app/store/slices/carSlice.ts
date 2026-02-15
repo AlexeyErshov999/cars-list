@@ -1,7 +1,6 @@
-// store/slices/carSlice.ts
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import { apiClient } from '@/shared/api/apiClient';
-import { UpdateCar, Car } from '@/shared/types';
+import { Car } from '@/shared/types';
 
 interface CarsState {
   cars: Car[];

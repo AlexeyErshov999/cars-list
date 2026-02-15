@@ -1,6 +1,5 @@
 import React from 'react';
 import { Modal, Form, Input, Button, Space, Typography, message } from 'antd';
-import { User } from '@/features/types';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks/reduxHooks';
 import {
   updateCar,
@@ -8,8 +7,6 @@ import {
   selectCarsLoading
 } from '@/app/store/slices/carSlice';
 import { Car } from '@/shared/types';
-
-const { Text } = Typography;
 
 interface CarEditModalProps {
   car: Car | null;
@@ -47,15 +44,14 @@ export const CarEditModal: React.FC<CarEditModalProps> = ({
     try {
       const values = await form.validateFields();
 
-      // Обновляем машину с сохранением координат
       const updatedCar = {
         id: car.id,
         name: values.name,
-        model: values.model,
-        year: values.year,
-        color: values.color,
+        model: car.model,
+        year: car.year,
+        color: car.color,
         price: values.price,
-        latitude: car.latitude, // сохраняем существующие координаты
+        latitude: car.latitude,
         longitude: car.longitude
       };
 

@@ -3,7 +3,6 @@ import { Alert, Button, Card, Form, FormProps, Input, Spin } from 'antd';
 import Title from "antd/es/typography/Title";
 import React, { useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import Meta from 'antd/es/card/Meta';
 
 type FieldType = {
   username: string;
@@ -11,7 +10,7 @@ type FieldType = {
 };
 
 export const Login = () => {
-  const { login, isLoading, isAuthenticated } = useAuth(); // Добавляем isAuthenticated
+  const { login, isLoading, isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [form] = Form.useForm();
@@ -27,7 +26,6 @@ export const Login = () => {
   const onFinish: FormProps<FieldType>["onFinish"] = async (values) => {
     try {
       await login(values);
-      // Навигация происходит автоматически в useEffect при изменении isAuthenticated
     } catch (error) {
       form.resetFields(['password']);
       const passwordInput = document.querySelector('input[type="password"]');
@@ -39,7 +37,6 @@ export const Login = () => {
     console.log("Validation failed:", errorInfo);
   };
 
-  // Показываем лоадер во время проверки авторизации
   if (isLoading) {
     return (
       <div style={{
@@ -53,7 +50,6 @@ export const Login = () => {
     );
   }
 
-  // Если уже авторизован, ничего не рендерим (будет редирект)
   if (isAuthenticated) {
     return null;
   }

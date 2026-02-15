@@ -4,12 +4,12 @@ import { useAppDispatch, useAppSelector } from '@/app/store/hooks/reduxHooks';
 import { addCar, selectCarsLoading } from '@/app/store/slices/carSlice';
 import { UpdateCar } from '@/shared/types';
 
-interface UserCreateModalProps {
+interface CarCreateModalProps {
   open: boolean;
   onCancel: () => void;
 }
 
-export const CarCreateModal: React.FC<UserCreateModalProps> = ({
+export const CarCreateModal: React.FC<CarCreateModalProps> = ({
   open,
   onCancel
 }) => {
@@ -19,14 +19,12 @@ export const CarCreateModal: React.FC<UserCreateModalProps> = ({
 
   const handleFinish = async (values: UpdateCar) => {
     try {
-      // Генерируем случайные координаты для машины
       const newCar = {
         ...values,
         latitude: Math.random() * 180 - 90,
         longitude: Math.random() * 360 - 180
       };
 
-      // addCar не возвращает промис, это просто action
       dispatch(addCar(newCar));
       message.success('Машина успешно создана!');
       form.resetFields();
@@ -41,16 +39,14 @@ export const CarCreateModal: React.FC<UserCreateModalProps> = ({
     onCancel();
   };
 
-  // Функция для форматирования цены
   const formatPrice = (value: number | undefined) => {
     if (!value) return '';
-    return `$ ${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return `${value}`;
   };
 
-  // Функция для парсинга цены
   const parsePrice = (value: string | undefined) => {
     if (!value) return 0;
-    return Number(value.replace(/\$\s?|(,*)/g, ''));
+    return Number(value);
   };
 
   return (

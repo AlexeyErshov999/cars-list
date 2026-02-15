@@ -15,11 +15,10 @@ import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
-// Фикс для иконок маркеров в react-leaflet
+// Фикс для иконок маркеров из библиотеки, чтобы они отображались корректно
 const iconUrl = 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png';
 const iconShadowUrl = 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png';
 
-// Настройка дефолтной иконки
 let DefaultIcon = L.icon({
   iconUrl: iconUrl,
   shadowUrl: iconShadowUrl,
@@ -39,16 +38,15 @@ export const Map = () => {
   const isError = useAppSelector(selectCarsError);
 
   const [mapCenter, setMapCenter] = useState<[number, number]>([
-    55.751244, 37.618423
-  ]); // Москва по умолчанию
-  const [mapZoom, setMapZoom] = useState(10);
+    59.9386, 30.3141
+  ]);
+  const [mapZoom, setMapZoom] = useState(5);
 
   useEffect(() => {
     dispatch(fetchCars());
   }, [dispatch]);
 
   useEffect(() => {
-    // Если есть машины с координатами, центрируем карту по первой машине
     const carsWithCoords = cars.filter((car) => car.latitude && car.longitude);
     if (carsWithCoords.length > 0) {
       setMapCenter([carsWithCoords[0].latitude, carsWithCoords[0].longitude]);
@@ -65,14 +63,6 @@ export const Map = () => {
     dispatch(clearError());
     dispatch(fetchCars());
   };
-
-  // Фильтруем машины с координатами
-  const carsWithCoordinates = cars.filter(
-    (car) => car.latitude && car.longitude
-  );
-  const carsWithoutCoordinates = cars.filter(
-    (car) => !car.latitude || !car.longitude
-  );
 
   if (isError) {
     return (
@@ -129,7 +119,7 @@ export const Map = () => {
                 title={`Карта расположения машин`}
                 style={{ marginBottom: 16, minWidth: 800 }}
               >
-                {carsWithCoordinates.length > 0 ? (
+                {cars.length > 0 ? (
                   <div
                     style={{
                       height: '600px',
@@ -147,7 +137,7 @@ export const Map = () => {
                         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                         url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
                       />
-                      {carsWithCoordinates.map((car) => (
+                      {cars.map((car) => (
                         <Marker
                           key={car.id}
                           position={[car.latitude, car.longitude]}
@@ -179,31 +169,6 @@ export const Map = () => {
                 )}
               </Card>
             </Col>
-
-            {carsWithoutCoordinates.length > 0 && (
-              <Col span={24}>
-                <Card title='Машины без координат' size='small'>
-                  <Space direction='vertical' style={{ width: '100%' }}>
-                    {carsWithoutCoordinates.map((car) => (
-                      <Alert
-                        key={car.id}
-                        message={`${car.name} ${car.model} (${car.year})`}
-                        type='info'
-                        showIcon
-                        action={
-                          <Button
-                            size='small'
-                            onClick={() => navigate(`/cars/${car.id}/edit`)}
-                          >
-                            Добавить координаты
-                          </Button>
-                        }
-                      />
-                    ))}
-                  </Space>
-                </Card>
-              </Col>
-            )}
           </Row>
         </Spin>
       </div>

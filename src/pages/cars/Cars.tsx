@@ -66,7 +66,6 @@ export const Cars = () => {
       dataIndex: 'year',
       key: 'year',
       sorter: (a, b) => a.year - b.year,
-      defaultSortOrder: 'descend'
     },
     {
       title: 'Цена',

@@ -9,16 +9,15 @@ const __dirname = dirname(__filename);
 
 export default {
   mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
-  entry: resolve(__dirname, './src/index.tsx'), // Точка входа по FSD
+  entry: resolve(__dirname, './src/index.tsx'),
   output: {
     path: resolve(__dirname, './dist'),
-    filename: 'bundle.[contenthash].js', // Добавил хеш для кэширования
+    filename: 'bundle.[contenthash].js',
     clean: true
   },
   module: {
     rules: [
       {
-        // Обрабатываем js, jsx, ts, tsx через babel-loader
         test: /\.(js|jsx|ts|tsx)$/,
         exclude: /node_modules/,
         use: ['babel-loader']
@@ -45,7 +44,7 @@ export default {
       },
       {
         test: /\.(jpg|jpeg|png|svg|woff|woff2)$/,
-        type: 'asset/resource' // Webpack 5 встроенные ассеты
+        type: 'asset/resource'
       }
     ]
   },
@@ -63,7 +62,6 @@ export default {
     // })
   ],
   resolve: {
-    // В 2026 году лучше не использовать '*' в расширениях
     extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
     alias: {
       '@': path.resolve(__dirname, 'src')
