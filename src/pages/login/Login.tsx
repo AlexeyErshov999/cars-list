@@ -1,8 +1,9 @@
 import { useAuth } from "@/app/providers/auth/AuthContext";
-import { Button, Form, FormProps, Input, Spin } from "antd";
+import { Alert, Button, Card, Form, FormProps, Input, Spin } from 'antd';
 import Title from "antd/es/typography/Title";
 import React, { useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import Meta from 'antd/es/card/Meta';
 
 type FieldType = {
   username: string;
@@ -58,16 +59,18 @@ export const Login = () => {
   }
 
   return (
-    <div style={{
-      width: "100%",
-      maxWidth: 400,
-      margin: "0 auto",
-      padding: "40px 20px"
-    }}>
+    <div
+      style={{
+        width: '100%',
+        maxWidth: 400,
+        margin: '0 auto',
+        padding: '40px 20px'
+      }}
+    >
       <Title
         level={3}
         style={{
-          textAlign: "start",
+          textAlign: 'start',
           marginBottom: 40,
           fontWeight: 500
         }}
@@ -77,59 +80,76 @@ export const Login = () => {
 
       <Form
         form={form}
-        name="login"
-        layout="vertical"
-        size="large"
+        name='login'
+        layout='vertical'
+        size='large'
         onFinish={onFinish}
         onFinishFailed={onFinishFailed}
-        autoComplete="off"
+        autoComplete='off'
         disabled={isLoading}
       >
         <Form.Item<FieldType>
-          name="username"
+          name='username'
           rules={[
-            { required: true, message: "Пожалуйста, введите логин!" },
-            { min: 3, message: "Логин должен быть не менее 3 символов" }
+            { required: true, message: 'Пожалуйста, введите логин!' },
+            { min: 3, message: 'Логин должен быть не менее 3 символов' }
           ]}
         >
-          <Input
-            placeholder="Логин"
-            disabled={isLoading}
-          />
+          <Input placeholder='Логин' disabled={isLoading} />
         </Form.Item>
 
         <Form.Item<FieldType>
-          name="password"
+          name='password'
           rules={[
-            { required: true, message: "Пожалуйста, введите пароль!" },
-            { min: 5, message: "Пароль должен быть не менее 5 символов" }
+            { required: true, message: 'Пожалуйста, введите пароль!' },
+            { min: 5, message: 'Пароль должен быть не менее 5 символов' }
           ]}
         >
-          <Input.Password
-            placeholder="Пароль"
-            disabled={isLoading}
-          />
+          <Input.Password placeholder='Пароль' disabled={isLoading} />
         </Form.Item>
 
-        <Form.Item style={{
+        <Form.Item
+          style={{
             marginTop: 32,
             marginBottom: 0,
             display: 'flex',
             justifyContent: 'flex-end'
-          }}>
+          }}
+        >
           <Button
-            type="primary"
-            htmlType="submit"
-            size="large"
+            type='primary'
+            htmlType='submit'
+            size='large'
             loading={isLoading}
             style={{
               height: 48,
-              fontSize: 16,
+              fontSize: 16
             }}
           >
-            {isLoading ? "Вход..." : "Войти"}
+            {isLoading ? 'Вход...' : 'Войти'}
           </Button>
         </Form.Item>
+
+        <Alert
+          message='Приветствую тебя, представитель компании Траектория. Чтобы войти в систему, используй данные ниже)'
+          description={
+            <div>
+              <p>
+                <strong>Логин:</strong> admin
+              </p>
+              <p>
+                <strong>Пароль:</strong> admin
+              </p>
+            </div>
+          }
+          type='info'
+          showIcon
+          style={{
+            marginTop: 24,
+            backgroundColor: '#e6f7ff',
+            border: '1px solid #91d5ff'
+          }}
+        />
       </Form>
     </div>
   );

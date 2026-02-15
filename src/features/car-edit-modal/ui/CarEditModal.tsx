@@ -110,10 +110,6 @@ export const CarEditModal: React.FC<CarEditModalProps> = ({
           style={{ marginTop: 24 }}
           disabled={isLoading}
         >
-          <Form.Item name='id' label='ID'>
-            <Input disabled />
-          </Form.Item>
-
           <Form.Item
             name='name'
             label='Название'

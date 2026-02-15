@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { List, Button, Card, Row, Col, Space, Spin, Alert } from 'antd';
+import { Table, Button, Card, Row, Col, Space, Spin, Alert } from 'antd';
+import type { ColumnsType } from 'antd/es/table';
 import { useAuth } from '@/app/providers/auth/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { UserListItem } from '@/entities/car/ui/CarListItem';
 import { CarEditModal } from '@/features/car-edit-modal/ui/CarEditModal';
 import { CarCreateModal } from '@/features/car-create-modal/ui/CarCreateModal';
 import { Car } from '@/shared/types';
@@ -50,6 +50,33 @@ export const Cars = () => {
     dispatch(fetchCars());
   };
 
+  const columns: ColumnsType<Car> = [
+    {
+      title: 'Название',
+      dataIndex: 'name',
+      key: 'name',
+    },
+    {
+      title: 'Модель',
+      dataIndex: 'model',
+      key: 'model',
+    },
+    {
+      title: 'Год выпуска',
+      dataIndex: 'year',
+      key: 'year',
+      sorter: (a, b) => a.year - b.year,
+      defaultSortOrder: 'descend'
+    },
+    {
+      title: 'Цена',
+      dataIndex: 'price',
+      key: 'price',
+      sorter: (a, b) => a.price - b.price,
+      render: (price: number) => `${price.toLocaleString()} ₽`
+    }
+  ];
+
   if (isError) {
     return (
       <ProtectedRoute>
@@ -80,7 +107,29 @@ export const Cars = () => {
           margin: '0 auto'
         }}
       >
-        <Row justify='end' align='middle' style={{ marginBottom: 32 }}>
+        <Row
+          justify='space-between'
+          align='middle'
+          style={{ marginBottom: 32 }}
+        >
+          <Col>
+            <Button
+              type='primary'
+              onClick={() => setIsCreateModalVisible(true)}
+              size='large'
+            >
+              Создать машину
+            </Button>
+          </Col>
+          <Col>
+            <Button
+              type='primary'
+              onClick={() => navigate('/map')}
+              size='large'
+            >
+              Карта
+            </Button>
+          </Col>
           <Col>
             <Space>
               <Button type='primary' size='large' onClick={handleLogout}>
@@ -91,28 +140,23 @@ export const Cars = () => {
         </Row>
 
         <Spin spinning={isLoading}>
-          <Card style={{ marginBottom: 24 }}>
-            <List
-              itemLayout='horizontal'
+          <Card>
+            <Table
+              columns={columns}
               dataSource={cars}
-              renderItem={(car) => (
-                <UserListItem
-                  key={car.id}
-                  car={car}
-                  onClick={handleCarClick}
-                />
-              )}
+              rowKey='id'
+              onRow={(record) => ({
+                onClick: () => handleCarClick(record),
+                style: { cursor: 'pointer' }
+              })}
+              pagination={{
+                defaultPageSize: 10,
+                showSizeChanger: true,
+                showTotal: (total) => `Всего ${total} машин`
+              }}
             />
           </Card>
         </Spin>
-
-        <Button
-          type='primary'
-          onClick={() => setIsCreateModalVisible(true)}
-          size='large'
-        >
-          Создать машину
-        </Button>
 
         <CarEditModal
           car={editingCar}
